@@ -1,0 +1,6 @@
+# Engine and harness dependencies. Tested with Python 3.10.
+Pillow==12.3.0
+numpy==1.26.4          # paddlepaddle 2.6 is built against numpy 1.x
+duckdb==1.5.6          # reads the corpus parquet over HTTP, no dataset library needed
+paddlepaddle==2.6.2
+paddleocr==2.7.3

@@ -1,0 +1,86 @@
+{
+ "id": "bakery_sweets-0000188",
+ "image": "bakery_sweets-0000188.jpg",
+ "text_lines": [
+  "أولاد شوقي للحلويات الشرقية",
+  "Shawky Sons Oriental Sweets",
+  "31 شارع أحمد عرابي، شبرا، القاهرة",
+  "Tel: 01227564061",
+  "VAT No: 653-222-587",
+  "فاتورة بيع",
+  "#: 387/71323 Date: 21/01/25",
+  "14:39:03 User: سيد",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "Description Qty Price Amount",
+  "Basbousa 1 48.00 48.00",
+  "Rolls 1 72.00 72.00",
+  "Ghorayeba 1 55.00 55.00",
+  "Cookies 2 18.00 36.00",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "Total 211.00",
+  "14% 29.54",
+  "240.54 EGP",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "240.54",
+  "0.00",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "شكراً لثقتكم",
+  "387/71323",
+  "Prices include tax"
+ ],
+ "merchant": {
+  "raw": "أولاد شوقي للحلويات الشرقية"
+ },
+ "date": {
+  "raw": "21/01/25",
+  "iso": "2025-01-21"
+ },
+ "total": {
+  "raw": "240.54",
+  "value": 240.54
+ },
+ "vat": {
+  "raw": null,
+  "value": 29.54
+ },
+ "items": [
+  {
+   "name": "بسبوسة مكسرات كود B-250 حجم 250ج",
+   "name_en": "Nut Basbousa",
+   "qty": 1,
+   "unit_price": 48.0,
+   "amount": 48.0
+  },
+  {
+   "name": "كنافة رول كود K-500 وزن 500ج",
+   "name_en": "Kunafa Rolls",
+   "qty": 1,
+   "unit_price": 72.0,
+   "amount": 72.0
+  },
+  {
+   "name": "غريبة سادة كود G-12 حجم 12 قطعة",
+   "name_en": "Plain Ghorayeba",
+   "qty": 1,
+   "unit_price": 55.0,
+   "amount": 55.0
+  },
+  {
+   "name": "قرص سكر كود Q-06 حجم 6 قطع",
+   "name_en": "Sugar Cookies",
+   "qty": 2,
+   "unit_price": 18.0,
+   "amount": 36.0
+  }
+ ],
+ "meta": {
+  "category": "bakery_sweets",
+  "kind": "retail",
+  "governorate": "القاهرة",
+  "mode": "tight",
+  "digits": "indic",
+  "style": "thermal"
+ },
+ "_image_path": "/downloads/egyptian-receipt-ocr/data/images/bakery_sweets-0000188.jpg",
+ "_set": "hf120"
+}

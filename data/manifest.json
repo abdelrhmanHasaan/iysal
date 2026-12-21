@@ -1,0 +1,238 @@
+{
+ "dataset": "masterofaudio2077/egyptian-receipts-ocr",
+ "revision": "4fe754d44698db91f7c130ef35dfa26eedcc600c",
+ "seed": "receipt-ocr-v1",
+ "per_shard_fetch": 20,
+ "per_shard_keep": 10,
+ "shards": [
+  {
+   "shard": "r-9b731af630",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-9b731af630.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "supermarket-0000180",
+    "supermarket-0000168",
+    "supermarket-0000170",
+    "supermarket-0000178",
+    "supermarket-0000187",
+    "supermarket-0000188",
+    "supermarket-0000172",
+    "supermarket-0000183",
+    "supermarket-0000169",
+    "supermarket-0000181"
+   ],
+   "sha256_of_kept_images": "93253c8c325178aeee38b299463f5c085d587ddee877738a24b5f205dfb48a21"
+  },
+  {
+   "shard": "r-5c2c4de2de",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-5c2c4de2de.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "pharmacy-0000180",
+    "pharmacy-0000175",
+    "pharmacy-0000183",
+    "pharmacy-0000164",
+    "pharmacy-0000174",
+    "pharmacy-0000171",
+    "pharmacy-0000168",
+    "pharmacy-0000161",
+    "pharmacy-0000179",
+    "pharmacy-0000169"
+   ],
+   "sha256_of_kept_images": "c521278f234b29b199dc325d3a8925e032ca88b3a14eeaf27d6221ed5f98f8f4"
+  },
+  {
+   "shard": "r-5e571a669f",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-5e571a669f.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "restaurant-0000070",
+    "restaurant-0000083",
+    "restaurant-0000073",
+    "restaurant-0000092",
+    "restaurant-0000075",
+    "restaurant-0000071",
+    "restaurant-0000078",
+    "restaurant-0000082",
+    "restaurant-0000069",
+    "restaurant-0000076"
+   ],
+   "sha256_of_kept_images": "af302c83eeba6eafa3d8109d21ed6372edb05d230e9def521ed5805d5eff3360"
+  },
+  {
+   "shard": "r-e82067f3cc",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-e82067f3cc.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "fuel-0000303",
+    "fuel-0000359",
+    "fuel-0000343",
+    "fuel-0000317",
+    "fuel-0000307",
+    "fuel-0000355",
+    "fuel-0000341",
+    "fuel-0000371",
+    "fuel-0000297",
+    "fuel-0000301"
+   ],
+   "sha256_of_kept_images": "459023ba89ee920fe74ff0d94acf4404b53f0bfac314e1b923186cdadf0d22a3"
+  },
+  {
+   "shard": "r-4b95c5b4f5",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-4b95c5b4f5.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "electricity-0000094",
+    "electricity-0000093",
+    "electricity-0000080",
+    "electricity-0000088",
+    "electricity-0000085",
+    "electricity-0000087",
+    "electricity-0000095",
+    "electricity-0000097",
+    "electricity-0000079",
+    "electricity-0000082"
+   ],
+   "sha256_of_kept_images": "3978246e432c4fce2ffc0ba38a0dd1eb7a18e3913137d591797c0e453b48ef56"
+  },
+  {
+   "shard": "r-7420b61d20",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-7420b61d20.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "installment-0000323",
+    "installment-0000321",
+    "installment-0000365",
+    "installment-0000379",
+    "installment-0000345",
+    "installment-0000339",
+    "installment-0000331",
+    "lab_hospital-0000006",
+    "installment-0000337",
+    "installment-0000317"
+   ],
+   "sha256_of_kept_images": "5b6ad4b7afb6f61d0ae41ae466fdcf2965eb5a85a0e14b48134f12a43da10406"
+  },
+  {
+   "shard": "r-79f3624d9d",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-79f3624d9d.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "bank_slip-0000144",
+    "bank_slip-0000141",
+    "bank_slip-0000145",
+    "bank_slip-0000135",
+    "bank_slip-0000126",
+    "bank_slip-0000137",
+    "bank_slip-0000130",
+    "bank_slip-0000146",
+    "bank_slip-0000133",
+    "bank_slip-0000147"
+   ],
+   "sha256_of_kept_images": "427ac2d95df0f67136c5b7a77c10453f76f3567482ac3c3e127ebf825ae53157"
+  },
+  {
+   "shard": "r-b6deef1879",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-b6deef1879.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "greengrocer-0000293",
+    "greengrocer-0000290",
+    "greengrocer-0000265",
+    "greengrocer-0000266",
+    "greengrocer-0000283",
+    "greengrocer-0000273",
+    "greengrocer-0000262",
+    "greengrocer-0000275",
+    "greengrocer-0000270",
+    "greengrocer-0000279"
+   ],
+   "sha256_of_kept_images": "81d848bdab7007681b79103b9ef168750d9aed8f23827d85b73cf322b2933c87"
+  },
+  {
+   "shard": "r-f304891a21",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-f304891a21.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "bakery_sweets-0000188",
+    "bakery_sweets-0000205",
+    "bakery_sweets-0000183",
+    "bakery_sweets-0000207",
+    "bakery_sweets-0000195",
+    "bakery_sweets-0000189",
+    "bakery_sweets-0000201",
+    "bakery_sweets-0000208",
+    "bakery_sweets-0000186",
+    "bakery_sweets-0000203"
+   ],
+   "sha256_of_kept_images": "8c8bcd0ec909e27c760acfe4a88235649a1ce313efbdb71edc66b7f10483f3c4"
+  },
+  {
+   "shard": "r-6367e84fea",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-6367e84fea.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "transit-0000257",
+    "transit-0000253",
+    "transit-0000259",
+    "transit-0000269",
+    "transit-0000266",
+    "transit-0000263",
+    "transit-0000274",
+    "transit-0000242",
+    "transit-0000275",
+    "transit-0000267"
+   ],
+   "sha256_of_kept_images": "7fdabbded33ea0009f12facacb47fbbc0bad67455fd2a4bc0ee0e91fd715ebc5"
+  },
+  {
+   "shard": "r-3e60856158",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-3e60856158.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "cafe-0000171",
+    "cafe-0000165",
+    "cafe-0000161",
+    "cafe-0000167",
+    "cafe-0000170",
+    "cafe-0000174",
+    "cafe-0000162",
+    "cafe-0000164",
+    "cafe-0000178",
+    "cafe-0000168"
+   ],
+   "sha256_of_kept_images": "513787ad3193497b6fe78726faa72ff3fd1b8c6f59471d0849469225ef45f14b"
+  },
+  {
+   "shard": "r-00883e8047",
+   "url": "https://huggingface.co/datasets/masterofaudio2077/egyptian-receipts-ocr/resolve/main/data/r-00883e8047.parquet",
+   "rows_fetched": 20,
+   "rows_kept": 10,
+   "kept_ids": [
+    "clothing-0000053",
+    "clothing-0000042",
+    "clothing-0000056",
+    "clothing-0000048",
+    "clothing-0000055",
+    "clothing-0000051",
+    "clothing-0000039",
+    "clothing-0000049",
+    "clothing-0000041",
+    "clothing-0000044"
+   ],
+   "sha256_of_kept_images": "5c428f696edb2b06fa25b56565c583d77b634dc9932fe4a74ce72f680286041a"
+  }
+ ],
+ "note": "images are fetched, not redistributed"
+}

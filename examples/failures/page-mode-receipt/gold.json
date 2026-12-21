@@ -1,0 +1,72 @@
+{
+ "id": "cafe-0000171",
+ "image": "cafe-0000171.jpg",
+ "text_lines": [
+  "عصائر عماد",
+  "Emad Juices",
+  "مول الزهور، الدور الثاني، محل 214، القومية، الزقازيق، الشرقية",
+  "Phone: 01539068317",
+  "C.R.: 529520",
+  "فاتورة مبيعات",
+  "Receipt No: 4386058",
+  "Date: 2024-02-12",
+  "Time: 12:29",
+  "Cashier: حسام",
+  "Item Qty Price Amount",
+  "Premium Natural Mango Juice Gift Bottle 1L 1 185.00 185.00",
+  "Fresh Strawberry Juice with Cream 250ml 1 55.00 55.00",
+  "Small Mineral Water 330ml 2 18.00 36.00",
+  "Grand Total 276.00 EGP",
+  "Paid 300.00",
+  "Change 24.00",
+  "بارك الله لكم وبارك عليكم وجمع بينكم في خير"
+ ],
+ "merchant": {
+  "raw": "عصائر عماد"
+ },
+ "date": {
+  "raw": "2024-02-12",
+  "iso": "2024-02-12"
+ },
+ "total": {
+  "raw": "276.00",
+  "value": 276.0
+ },
+ "vat": {
+  "raw": null,
+  "value": 0.0
+ },
+ "items": [
+  {
+   "name": "بوكس ضيافة عصائر مانجو طبيعي 1 لتر بزجاجة فاخرة",
+   "name_en": "Premium Natural Mango Juice Gift Bottle 1L",
+   "qty": 1,
+   "unit_price": 185.0,
+   "amount": 185.0
+  },
+  {
+   "name": "عصير فراولة طازج بالكريمة 250 مل",
+   "name_en": "Fresh Strawberry Juice with Cream 250ml",
+   "qty": 1,
+   "unit_price": 55.0,
+   "amount": 55.0
+  },
+  {
+   "name": "مياه معدنية صغيرة 330 مل",
+   "name_en": "Small Mineral Water 330ml",
+   "qty": 2,
+   "unit_price": 18.0,
+   "amount": 36.0
+  }
+ ],
+ "meta": {
+  "category": "cafe",
+  "kind": "restaurant",
+  "governorate": "الشرقية",
+  "mode": "page",
+  "digits": "latin",
+  "style": "thermal"
+ },
+ "_image_path": "/downloads/egyptian-receipt-ocr/data/images/cafe-0000171.jpg",
+ "_set": "hf120"
+}
