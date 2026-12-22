@@ -6,6 +6,8 @@
 
 <p align="center"><strong>Per-field OCR accuracy on Egyptian receipts, reported field by field, failures included.</strong></p>
 
+<p align="center"><a href="https://abdelrhmanHasaan.github.io/iysal/"><strong>Open the page</strong></a> &middot; the benchmark with a receipt on screen next to the fields it produced, every miss marked.</p>
+
 <p align="center"><code>32.5 %</code> merchant &middot; <code>28.3 %</code> total &middot; <code>17.1 %</code> line items &mdash; best exact match per field, and the parser's own ceiling on ground-truth text is only 70&ndash;94 % on four of five fields.</p>
 
 <p align="center"><strong>There is no open corpus of real Egyptian receipts, so this measures a proxy.</strong> The receipts are synthetic and rendered, not photographed, and the dataset's own card says its CC-BY-4.0 label is a placeholder that must be checked before reuse.</p>

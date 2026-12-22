@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iysal · per-field OCR accuracy on Egyptian receipts</title>
+<meta name="description" content="A local OCR pipeline reads 120 Egyptian receipts and is scored field by field: merchant, date, total, VAT and line items, with every miss shown. 32.5% merchant, 28.3% total, 17.1% line items, exact match.">
+<meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f2e9" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Iysal · per-field OCR accuracy on Egyptian receipts">
+<meta property="og:description" content="120 Egyptian receipts, five fields, four runs. Every field scored on its own, misses included.">
+<meta property="og:image" content="assets/banner.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/fonts.css">
+<link rel="stylesheet" href="assets/site/site.css">
+<script>
+  // Set the theme before first paint so the page never flashes the wrong one.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('iysal-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#inspect">Skip to the receipts</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="Iysal, top of page">
+      <img src="assets/icon.svg" width="26" height="26" alt="">
+      <span class="brand-name">Iysal</span>
+      <span class="brand-ar" dir="rtl" lang="ar">إيصال</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#inspect">Inspect</a>
+      <a href="#accuracy">Accuracy</a>
+      <a href="#failures">Failures</a>
+      <a href="#limits">Limits</a>
+      <a href="#method">Method</a>
+    </nav>
+    <div class="topbar-end">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.6M12 19v2.6M2.4 12h2.6M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+      </button>
+      <a class="gh" href="https://github.com/abdelrhmanHasaan/iysal">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────────── hero ───────────────────────────── -->
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">Per-field OCR accuracy <span class="dot">·</span> 120 receipts <span class="dot">·</span> 4 runs <span class="dot">·</span> 1 vCPU</p>
+        <h1>A receipt goes in. Five fields come out, and you can see which ones are wrong.</h1>
+        <p class="lede">A local, free OCR pipeline reads an Egyptian receipt and pulls out the merchant, the date, the total, the VAT and the line items. Each field is scored on its own over 120 receipts. The misses stay in, because a single accuracy number hides where a pipeline actually breaks.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#inspect">Inspect a receipt</a>
+          <a class="btn" href="#failures">See how it fails</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/banner.png" width="1280" height="640" alt="Iysal banner: per-field OCR accuracy on Egyptian receipts, synthetic receipts reported honestly, 32.5 percent merchant exact match.">
+      </figure>
+    </div>
+
+    <div class="hero-stats" aria-label="Headline results">
+      <div class="stat">
+        <p class="stat-k">Merchant</p>
+        <p class="stat-v">32.5<span>%</span></p>
+        <p class="stat-m"><b>39</b> of 120 exact <span class="sep">·</span> 44.2% normalised</p>
+      </div>
+      <div class="stat">
+        <p class="stat-k">Total</p>
+        <p class="stat-v">28.3<span>%</span></p>
+        <p class="stat-m"><b>34</b> of 120 exact <span class="sep">·</span> 28.3% normalised</p>
+      </div>
+      <div class="stat">
+        <p class="stat-k">Line items</p>
+        <p class="stat-v">17.1<span>%</span></p>
+        <p class="stat-m"><b>60</b> of 263 predicted rows <span class="sep">·</span> row F1</p>
+      </div>
+      <div class="stat stat-quiet">
+        <p class="stat-k">Parser ceiling</p>
+        <p class="stat-v">70–94<span>%</span></p>
+        <p class="stat-m">the same rules on perfect text</p>
+      </div>
+    </div>
+
+    <p class="proxy-note">
+      <strong>These receipts are synthetic.</strong> They were rendered, not photographed, the shop names and prices were written by a language model, and no real merchant appears. The numbers measure OCR and field extraction on Egyptian receipt <em>layouts</em>. They do not predict the receipts in your drawer.
+      <a href="#limits">What this data is not</a>
+    </p>
+  </section>
+
+  <!-- ──────────────────────────── inspect ─────────────────────────── -->
+  <section id="inspect" class="sec">
+    <header class="sec-head">
+      <p class="idx">01</p>
+      <h2>The receipt, read</h2>
+      <p class="sec-sub">Pick a receipt and an engine. On the left is the image the engine was given. On the right is what the receipt actually says, what the pipeline returned, and a mark for each. Gold is a field it got right. Red is one it got wrong.</p>
+    </header>
+
+    <div class="inspector">
+      <div class="insp-media">
+        <div class="chips chips-receipt" role="tablist" aria-label="Receipt">
+          <button class="chip is-on" role="tab" aria-selected="true" data-receipt="0">Two-line items</button>
+          <button class="chip" role="tab" aria-selected="false" data-receipt="1">Slip on a page</button>
+          <button class="chip" role="tab" aria-selected="false" data-receipt="2">Unlabelled total</button>
+        </div>
+        <figure class="receipt-frame">
+          <div class="receipt-img-wrap" id="img-wrap">
+            <img id="rec-img" alt="" width="860" height="821">
+          </div>
+          <figcaption class="receipt-cap">
+            <span class="mono" id="rec-id"></span>
+            <span id="rec-meta"></span>
+          </figcaption>
+        </figure>
+        <div class="insp-media-foot">
+          <button class="link-btn" id="zoom-btn" type="button" hidden>Zoom to the slip</button>
+          <p class="tiny" id="img-note">The corpus render, unmodified.</p>
+        </div>
+      </div>
+
+      <div class="insp-fields">
+        <div class="chips chips-engine" role="tablist" aria-label="Engine">
+          <button class="chip is-on" role="tab" aria-selected="true" data-run="tesseract/prep">Tesseract <span class="chip-sub">prep</span></button>
+          <button class="chip" role="tab" aria-selected="false" data-run="tesseract/native">Tesseract <span class="chip-sub">native</span></button>
+          <button class="chip" role="tab" aria-selected="false" data-run="paddle/prep">PaddleOCR <span class="chip-sub">prep</span></button>
+          <button class="chip" role="tab" aria-selected="false" data-run="oracle/gold">Oracle <span class="chip-sub">gold text</span></button>
+        </div>
+
+        <p class="run-note" id="run-note"></p>
+        <p class="scoreline" id="scoreline"></p>
+        <div class="field-head" aria-hidden="true">
+          <span>Field</span><span>The receipt says</span><span>Returned</span><span></span>
+        </div>
+        <ul class="field-list" id="field-list"></ul>
+
+        <details class="ocr" id="ocr">
+          <summary>What the engine actually returned <span class="mono" id="ocr-len"></span></summary>
+          <pre class="ocr-text" id="ocr-text" dir="rtl" lang="ar"></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── accuracy ─────────────────────────── -->
+  <section id="accuracy" class="sec">
+    <header class="sec-head">
+      <p class="idx">02</p>
+      <h2>Per field, all 120</h2>
+      <p class="sec-sub">Exact means the surface form agrees: same characters, same decimal places. Normalised means the meaning agrees: <code>520.0</code> and <code>520.00</code> are the same money. Both are reported, because the gap between them is the difference between a demo and something a ledger can accept.</p>
+    </header>
+
+    <div class="table-wrap">
+      <table class="acc" id="acc-table">
+        <caption class="sr-only">Exact and normalised per-field accuracy for four runs over 120 receipts</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="th-field">Field</th>
+            <th scope="col" class="th-run th-ceiling"><span>Oracle / gold</span><em>parser ceiling, no OCR</em></th>
+            <th scope="col" class="th-run"><span>PaddleOCR / prep</span><em>arabic_PP-OCRv4</em></th>
+            <th scope="col" class="th-run"><span>Tesseract / native</span><em>4.1.1, raw image</em></th>
+            <th scope="col" class="th-run th-best"><span>Tesseract / prep</span><em>trim + upscale</em></th>
+          </tr>
+        </thead>
+        <tbody id="acc-body"></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <p><span class="notes-k">Read it as</span><span>exact / normalised, percent correct. The denominator is 120 receipts for every field except line items, which are row-level precision and recall pooled over 439 ground-truth rows.</span></p>
+      <p><span class="notes-k">VAT is not what it looks like</span><span>only 28 of the 120 receipts print a VAT amount. The other 92 are scored correct when the pipeline reports no VAT, so 81.7% is mostly a statement about absence. On the 28 that print one, Tesseract / prep gets <b id="vat-printed">6</b>.</span></p>
+      <p><span class="notes-k">PaddleOCR scores 0.0 on items</span><span>with 179 predicted rows. It finds the item lines, then splits <code>35.00</code> into separate boxes, so no amount ever parses. Zero is a recognition failure, not a "poor" score.</span></p>
+      <p><span class="notes-k">The parser is the ceiling</span><span>run the same extractor on perfect text and it still misses 6% of totals, 18% of merchants and 30% of item rows. No better engine lifts this pipeline above roughly 94 / 82 / 70.</span></p>
+    </div>
+
+    <div class="matrix-panel">
+      <div class="matrix-head">
+        <div>
+          <h3>Every receipt, every field</h3>
+          <p class="matrix-sub">One mark per receipt, in file order. Click a mark to see what that engine returned for that receipt.</p>
+        </div>
+        <div class="chips chips-field" role="tablist" aria-label="Field">
+          <button class="chip is-on" role="tab" aria-selected="true" data-field="merchant">Merchant</button>
+          <button class="chip" role="tab" aria-selected="false" data-field="date">Date</button>
+          <button class="chip" role="tab" aria-selected="false" data-field="total">Total</button>
+          <button class="chip" role="tab" aria-selected="false" data-field="vat">VAT</button>
+          <button class="chip" role="tab" aria-selected="false" data-field="items">Items</button>
+        </div>
+      </div>
+      <div class="matrix-legend" id="matrix-legend"></div>
+      <div class="matrix-rows" id="matrix"></div>
+      <div class="matrix-detail" id="matrix-detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── failures ─────────────────────────── -->
+  <section id="failures" class="sec">
+    <header class="sec-head">
+      <p class="idx">03</p>
+      <h2>Three ways it fails</h2>
+      <p class="sec-sub">Three receipts from the measured set, each failing for a different reason. Every value below is the committed prediction for that run, not an illustration. The explanations are the project's own, from <a href="examples/failures.md">examples/failures.md</a>.</p>
+    </header>
+    <div class="failures" id="failures-list"></div>
+  </section>
+
+  <!-- ──────────────────────────── limits ──────────────────────────── -->
+  <section id="limits" class="sec sec-limits">
+    <header class="sec-head">
+      <p class="idx">04</p>
+      <h2>What this data is not</h2>
+      <p class="sec-sub">Copied from the README, unedited. If you are going to quote a number off this page, read these five lines first.</p>
+    </header>
+    <div class="limits-grid">
+      <ul class="limits-list" id="limits-list"></ul>
+      <aside class="limits-aside">
+        <p class="aside-k">The licence caveat, in the dataset's own words</p>
+        <p>The dataset card says CC-BY-4.0 and then says that label is a placeholder and that the licences of the model-written text must be checked before reuse. The uploader is an anonymous account. So the receipts were measured here, not redistributed: the images are not in this repository, and <code>fetch_data.py</code> re-downloads them by pinned commit.</p>
+        <p class="aside-k">Same applies to the three images above</p>
+        <p>They are the corpus's own renders, reproduced in small number for review. Delete them and nothing else in the repository breaks. <a href="README.md#licence-audit">The full licence audit is in the README</a>.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────── method ──────────────────────────── -->
+  <section id="method" class="sec">
+    <header class="sec-head">
+      <p class="idx">05</p>
+      <h2>How it was measured</h2>
+      <p class="sec-sub">One machine, one vCPU, no GPU. Four runs over the same 120 receipts, one extractor shared by every engine so the comparison stays clean.</p>
+    </header>
+
+    <div class="method-grid">
+      <div class="run-table-wrap">
+        <table class="run-table" id="run-table">
+          <caption class="sr-only">Run metadata</caption>
+          <thead><tr><th scope="col">Run</th><th scope="col">Engine</th><th scope="col">s / image</th><th scope="col">Started</th></tr></thead>
+          <tbody id="run-body"></tbody>
+        </table>
+        <p class="tiny">From <code>results/*.meta.json</code>. The oracle run is the extractor on ground-truth text: no OCR, so its time is the parser alone.</p>
+      </div>
+
+      <div class="repro">
+        <h3>Reproduce it</h3>
+        <ol class="steps">
+          <li>
+            <p>Engines, the Arabic model and the 120 receipts</p>
+            <div class="cmd"><code>pip install -r requirements.txt &amp;&amp; bash scripts/fetch_models.sh</code><button class="copy" type="button" aria-label="Copy command">copy</button></div>
+            <div class="cmd"><code>python scripts/fetch_data.py</code><button class="copy" type="button" aria-label="Copy command">copy</button></div>
+          </li>
+          <li>
+            <p>Four runs, then the table</p>
+            <div class="cmd"><code>python -m bench.run --set hf120 --engines tesseract,paddle,oracle --conditions native,prep</code><button class="copy" type="button" aria-label="Copy command">copy</button></div>
+            <div class="cmd"><code>python -m bench.report results</code><button class="copy" type="button" aria-label="Copy command">copy</button></div>
+          </li>
+          <li>
+            <p>And the data behind this page</p>
+            <div class="cmd"><code>python scripts/build_site_data.py</code><button class="copy" type="button" aria-label="Copy command">copy</button></div>
+          </li>
+        </ol>
+        <p class="tiny">The page holds no numbers of its own. <code>build_site_data.py</code> reads <code>results/*.jsonl</code> and the README, and writes <code>assets/site/data.js</code>.</p>
+      </div>
+    </div>
+
+    <div class="provenance">
+      <div><p class="prov-k">Corpus</p><p class="mono" id="prov-dataset"></p></div>
+      <div><p class="prov-k">Pinned commit</p><p class="mono" id="prov-commit"></p></div>
+      <div><p class="prov-k">Receipts / item rows</p><p class="mono" id="prov-n"></p></div>
+      <div><p class="prov-k">Categories</p><p class="mono" id="prov-cats"></p></div>
+      <div><p class="prov-k">Image conditions</p><p class="mono" id="prov-modes"></p></div>
+      <div><p class="prov-k">Numerals</p><p class="mono" id="prov-digits"></p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="assets/icon.svg" width="22" height="22" alt="">
+      <span>Iysal <span class="mono" dir="rtl" lang="ar">إيصال</span></span>
+    </div>
+    <p class="foot-line">Code MIT. The data is not mine to license, so the images stay out of this repository. Every number on this page comes from <code>results/*.jsonl</code> in the repository.</p>
+    <nav class="foot-links" aria-label="Repository">
+      <a href="https://github.com/abdelrhmanHasaan/iysal">Repository</a>
+      <a href="README.md">README</a>
+      <a href="results/summary.md">results/summary.md</a>
+      <a href="examples/failures.md">Failure notes</a>
+    </nav>
+  </div>
+</footer>
+
+<noscript>
+  <p class="noscript">This page reads its numbers from <code>assets/site/data.js</code>. With JavaScript off you still have the headline figures above, and the full table in <a href="results/summary.md">results/summary.md</a>.</p>
+</noscript>
+
+<script src="assets/site/data.js"></script>
+<script src="assets/site/site.js"></script>
+</body>
+</html>
